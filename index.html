@@ -174,21 +174,24 @@
     </div>
   </section>
 
-  <section>
-    <h2>4. Chromeへのインストール（導入）手順</h2>
-    <p>配布形式に合わせて以下のいずれかの方法でChromeに追加してください。</p>
-    <h3>パターンA：パッケージ化済みファイル（.crx）から導入する場合</h3>
+    <section>
+    <h2>4. Chromeへのインストール・アップデート手順</h2>
+    <p>最新バージョンは <a href="https://github.com<あなたのユーザー名>/<リポジトリ名>/releases" target="_blank" rel="noopener"><strong>GitHub Releases</strong></a> にて配布・アップデート配信を行っています。配布形式に合わせて以下のいずれかの方法で導入・更新してください。</p>
+
+    <h3>パターンA：GitHub Releases（パッケージ化済み .crx）から導入・更新する場合(おすすめ・公開済み)</h3>
     <ol>
+      <li><a href="https://github.com/ks-seed0310/gslide-embed-ext/releases" target="_blank" rel="noopener"><strong>GitHub Releases ページ</strong></a> から最新版の <span class="mono">.crx</span> ファイルをダウンロードします。</li>
       <li>Chromeのアドレスバーに <span class="mono">chrome://extensions/</span> と入力して拡張機能管理画面を開きます。</li>
       <li>画面右上の<strong>「デベロッパーモード」</strong>のスイッチをONにします。</li>
-      <li>ダウンロードした <span class="mono">.crx</span> ファイルを、開いている拡張機能管理画面のウィンドウ内にドラッグ＆ドロップし、「拡張機能を追加」をクリックします。</li>
+      <li>ダウンロードした <span class="mono">.crx</span> ファイルを、拡張機能管理画面のウィンドウ内にドラッグ＆ドロップし、「拡張機能を追加」をクリックします（アップデート時も同じ手順で上書き更新できます）。</li>
       <li>すでにGoogleスライドを開いている場合は、ページを<strong>再読み込み（F5）</strong>してください。</li>
     </ol>
-    <h3>パターンB：フォルダ（ソースコード一式）から読み込む場合</h3>
+
+    <h3>パターンB：ソースコード一式（フォルダ）から読み込む場合</h3>
     <ol>
-      <li><span class="mono">manifest.json</span>・<span class="mono">content.js</span>・<span class="mono">index.html</span> が入ったフォルダを用意します（ZIPの場合は解凍してください）。</li>
+      <li><a href="https://github.com/ks-seed0310/gslide-embed-ext/" target="_blank" rel="noopener"><strong>GitHub リポジトリ</strong></a> をクローン、またはZIPアーカイブをダウンロードして解凍します（<span class="mono">manifest.json</span>・<span class="mono">content.js</span>・<span class="mono">index.html</span> が入ったフォルダ）。</li>
       <li><span class="mono">chrome://extensions/</span> を開き、右上の<strong>「デベロッパーモード」</strong>をONにします。</li>
-      <li>左上の<strong>「パッケージ化されていない拡張機能を読み込む」</strong>をクリックし、手順1のフォルダを選択します。</li>
+      <li>左上の<strong>「パッケージ化されていない拡張機能を読み込む」</strong>をクリックし、手順1のフォルダを選択します（アップデート時はファイルを差し替えた後、拡張機能カードの更新アイコン <span class="mono">↻</span> を押してください）。</li>
       <li>すでにGoogleスライドを開いている場合は、ページを<strong>再読み込み（F5）</strong>してください。</li>
     </ol>
   </section>
