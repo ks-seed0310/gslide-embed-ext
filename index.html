@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Slides Site Embed - 完全使い方ガイド</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; min-width: 420px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f8fafc; color: #1e293b; line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff; padding: 2.5rem 1.25rem; text-align: center;
+  }
+  header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+  header p { margin: 0 auto; max-width: 680px; font-size: 0.95rem; opacity: 0.92; }
+  .open-tab-link {
+    display: inline-block; margin-top: 0.9rem; padding: 0.35rem 0.9rem;
+    background: rgba(255,255,255,0.18); color: #fff; text-decoration: none;
+    border-radius: 999px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.35);
+  }
+  main { max-width: 900px; margin: -1.25rem auto 3.5rem; padding: 0 1rem; }
+  section {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 1.6rem; margin-bottom: 1.4rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  h2 { margin: 0 0 0.9rem; font-size: 1.25rem; color: #0f172a; border-bottom: 2px solid #eff6ff; padding-bottom: 0.45rem; }
+  h3 { margin: 1.4rem 0 0.5rem; font-size: 1.05rem; color: #1e3a8a; }
+  p, ul, ol { margin: 0.6rem 0; font-size: 0.94rem; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin-bottom: 0.45rem; }
+  .code-box {
+    background: #0f172a; color: #f8fafc; padding: 1rem 1.15rem; border-radius: 8px;
+    font-family: monospace; font-size: 0.92rem; margin: 0.9rem 0; overflow-x: auto; user-select: all;
+  }
+  .code-row { margin: 0.35rem 0; }
+  .badge {
+    display: inline-block; background: #334155; color: #e2e8f0; font-size: 0.72rem;
+    padding: 0.1rem 0.5rem; border-radius: 4px; margin-right: 0.55rem; user-select: none;
+  }
+  .mono {
+    background: #f1f5f9; color: #0f172a; padding: 0.15rem 0.4rem; border-radius: 4px;
+    font-family: monospace; font-size: 0.88em; border: 1px solid #e2e8f0;
+  }
+  .callout-blue {
+    background: #eff6ff; border-left: 4px solid #2563eb; padding: 0.95rem 1.15rem;
+    border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.92rem;
+  }
+  .callout-warn {
+    background: #fffbeb; border-left: 4px solid #d97706; padding: 0.95rem 1.15rem;
+    border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.92rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    header { padding: 1.75rem 1rem; }
+    header h1 { font-size: 1.45rem; }
+    section { padding: 1.25rem; }
+  }
+  .card-good { background: #f0fdf4; border: 2px solid #86efac; border-radius: 10px; padding: 1rem; }
+  .card-bad { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 10px; padding: 1rem; }
+  .label-good { color: #15803d; font-weight: bold; font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .label-bad { color: #b91c1c; font-weight: bold; font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .slide-mock {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;
+    aspect-ratio: 16 / 9; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .mock-title { border: 1px dashed #94a3b8; padding: 3px 6px; font-size: 0.75rem; font-weight: bold; }
+  .mock-cols { display: flex; gap: 6px; flex: 1; }
+  .mock-left { border: 1px dashed #94a3b8; padding: 6px; font-size: 0.7rem; color: #475569; flex: 1; }
+  .mock-right {
+    border: 2px dashed #2563eb; background: rgba(37,99,235,0.08); padding: 6px;
+    font-size: 0.68rem; color: #1d4ed8; font-family: monospace; flex: 1.3;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  }
+  .mock-full { border: 2px dashed #dc2626; background: rgba(220,38,38,0.07); padding: 8px; font-size: 0.7rem; flex: 1; }
+  .red-tag { color: #dc2626; font-family: monospace; display: block; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 0.85rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  .faq-item { border-bottom: 1px solid #e2e8f0; padding: 0.85rem 0; }
+  .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .faq-q { font-weight: bold; color: #0f172a; margin-bottom: 0.35rem; }
+  footer { text-align: center; color: #64748b; font-size: 0.82rem; padding: 0 1rem 2.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Google Slides Site Embed</h1>
+  <p>Googleスライドのスライドショー（全画面）内に、外部Webサイトや自作Webツールをドラッグ移動・リサイズ可能なフレームとして直接埋め込むChrome拡張機能</p>
+  <a class="open-tab-link" href="index.html" target="_blank" rel="noopener">別タブで大きく開く ↗</a>
+</header>
+
+<main>
+  <section>
+    <h2>1. クイックスタート（3ステップ）</h2>
+    <ol>
+      <li>Googleスライドの編集画面で、<strong>埋め込み専用の「四角形（図形）」または「テキストボックス」</strong>を新しく作成し、Webページを表示したい位置と大きさに広げます。</li>
+      <li>そのボックスの中に、以下のいずれかの形式でURLを記述します（編集画面上ではただの文字として見えます）。</li>
+      <li>右上の<strong>「スライドショー」</strong>を開始してそのスライドを開くと、記述した文字が自動的に消え、ボックスと同じ位置・サイズにWebページが表示されます。</li>
+    </ol>
+    <div class="code-box">
+      <div class="code-row"><span class="badge">短縮表記</span>$urlEmbed{https://example.com}</div>
+      <div class="code-row"><span class="badge">正式表記</span>slideEmbedExt.urlEmbed{https://example.com}</div>
+    </div>
+    <p style="font-size: 0.85rem; color: #64748b;">※ どちらの表記でも完全に同じ動作をします。URLは必ず <span class="mono">http://</span> または <span class="mono">https://</span> から始めてください。</p>
+  </section>
+
+  <section>
+    <h2>2. 【重要】初期サイズと配置位置が決まる仕組み</h2>
+    <p>この拡張機能は、Googleスライドが描画する要素の中から<strong>「タグが書かれているテキストボックス（または図形）の縦幅・横幅・X/Y座標」</strong>をリアルタイムに計測し、埋め込みウィンドウの初期サイズと表示位置にそのまま適用します。</p>
+    <div class="callout-blue">
+      <strong>鉄則：必ず「埋め込み専用の独立したボックス」を1つ作ってください。</strong><br>
+      スライド内の見出しや箇条書きと同じテキストボックスに繋げて書いてしまうと、<strong>そのテキストボックス全体の巨大領域にiframeが被さり、同じボックス内の本文まで透明化して消えてしまいます。</strong>
+    </div>
+    <div class="grid-2">
+      <div class="card-good">
+        <div class="label-good">⭕ 正しい作り方（専用ボックスに分ける）</div>
+        <div class="slide-mock">
+          <div class="mock-title">スライドのタイトル（別ボックス）</div>
+          <div class="mock-cols">
+            <div class="mock-left">・通常の説明文<br>・ここは消えずに残る</div>
+            <div class="mock-right">
+              <strong>[埋め込み専用ボックス]</strong>
+              <span>$urlEmbed{https://...}</span>
+              <span style="font-size:0.63rem; margin-top:4px;">↑ この枠の縦横幅・位置に<br>ピタッとiframeがハマる！</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 0.84rem; margin-top: 0.65rem;">説明文のボックスとは別に、<strong>「挿入 ＞ 図形 ＞ 四角形」</strong>または<strong>「挿入 ＞ テキストボックス」</strong>を配置し、中にタグだけを記述します。</p>
+      </div>
+      <div class="card-bad">
+        <div class="label-bad">❌ 失敗する例（1つのボックスに繋げる）</div>
+        <div class="slide-mock">
+          <div class="mock-title">スライドのタイトル</div>
+          <div class="mock-full">
+            ・通常の説明文も<br>
+            ・全部1つの入力ボックスに繋げて<br>
+            ・その末尾にタグを書いた状態
+            <span class="red-tag">$urlEmbed{https://...}</span>
+          </div>
+        </div>
+        <p style="font-size: 0.84rem; margin-top: 0.65rem;">ボックス全体が埋め込み枠と判定されるため、<strong>説明文まで消えてしまい、画面全体に巨大なiframeが被さります。</strong></p>
+      </div>
+    </div>
+    <h3>💡 1ピクセル単位で狙い通りのサイズにするテクニック</h3>
+    <ul>
+      <li><strong>「テキストボックス」ではなく「図形（四角形）」を使うのが最も確実です：</strong>枠線や背景が透明なテキストボックスは内部に矩形データを持たないことがあり、文字1行分の小さなサイズで判定される場合があります。</li>
+      <li><strong>おすすめの手順：</strong>メニューの<strong>「挿入 ＞ 図形 ＞ 四角形」</strong>を配置して好きな縦横サイズに広げ、ダブルクリックして中に <span class="mono">$urlEmbed{URL}</span> を入力してください。編集画面で枠を目立たなくしたい場合は、塗りつぶし色・枠線色を「透明」に設定すればOKです（透明にしても図形の縦横サイズは正確に認識されます）。</li>
+      <li><strong>タグ文字の見栄えについて：</strong>編集画面でURLが長くて枠からはみ出す場合は、タグの文字サイズを「8pt」などに小さくしておくとレイアウトが崩れません（スライドショー時は自動で消えるため文字サイズは結果に影響しません）。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>3. スライドショー（全画面）中の操作リファレンス</h2>
+    <p>編集画面では一切起動せず、<strong>「スライドショー」</strong>または<strong>URL末尾が <span class="mono">/present</span> の全画面モード</strong>のときだけ自動で動作します。</p>
+    <table>
+      <thead>
+        <tr><th style="width: 30%;">やりたい操作</th><th>操作方法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ウィンドウを移動する</strong></td><td>埋め込みウィンドウの上にマウスカーソルを乗せると、上端に半透明の黒いバー（<span class="mono">⋮⋮ 移動</span>）が浮き出ます。そのバーをドラッグすると画面内のどこへでも自由に移動できます。</td></tr>
+        <tr><td><strong>縦横サイズを変更する</strong></td><td>ウィンドウの<strong>上下左右の4辺</strong>、または<strong>四隅の角</strong>にカーソルを合わせるとリサイズ矢印に変わります。そのままドラッグして自由に拡大・縮小できます。</td></tr>
+        <tr><td><strong>一時的に非表示にする</strong></td><td>ホバー時に現れる上部バー右端の <span class="mono">×</span> ボタンをクリックするとウィンドウを隠せます（背後のスライドが見えます）。</td></tr>
+        <tr><td><strong>再表示 / 表示切替</strong></td><td>キーボードの <span class="mono">Alt + E</span> を押すと、非表示にしたウィンドウの再表示と非表示をいつでも切り替えられます。</td></tr>
+        <tr><td><strong>スライドのページ送り</strong></td><td>タグが書かれていないスライドへ進むと自動的に閉じ、別のURLが書かれたスライドへ進むと自動的に新しいURLへ切り替わります。</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-warn">
+      <strong>スライド送り時のキーボード操作に関する注意：</strong><br>
+      埋め込みウィンドウの<strong>内側（Webページ側）をクリックして操作中</strong>は、キーボードのフォーカスがWebページ側に移っているため、矢印キー（→ / ←）を押してもGoogleスライドのページが切り替わらないことがあります。次のスライドへ進みたいときは、<strong>埋め込みウィンドウの外側（スライドの背景部分）を一度クリック</strong>してから矢印キーを押してください。
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Chromeへのインストール（導入）手順</h2>
+    <p>配布形式に合わせて以下のいずれかの方法でChromeに追加してください。</p>
+    <h3>パターンA：パッケージ化済みファイル（.crx）から導入する場合</h3>
+    <ol>
+      <li>Chromeのアドレスバーに <span class="mono">chrome://extensions/</span> と入力して拡張機能管理画面を開きます。</li>
+      <li>画面右上の<strong>「デベロッパーモード」</strong>のスイッチをONにします。</li>
+      <li>ダウンロードした <span class="mono">.crx</span> ファイルを、開いている拡張機能管理画面のウィンドウ内にドラッグ＆ドロップし、「拡張機能を追加」をクリックします。</li>
+      <li>すでにGoogleスライドを開いている場合は、ページを<strong>再読み込み（F5）</strong>してください。</li>
+    </ol>
+    <h3>パターンB：フォルダ（ソースコード一式）から読み込む場合</h3>
+    <ol>
+      <li><span class="mono">manifest.json</span>・<span class="mono">content.js</span>・<span class="mono">index.html</span> が入ったフォルダを用意します（ZIPの場合は解凍してください）。</li>
+      <li><span class="mono">chrome://extensions/</span> を開き、右上の<strong>「デベロッパーモード」</strong>をONにします。</li>
+      <li>左上の<strong>「パッケージ化されていない拡張機能を読み込む」</strong>をクリックし、手順1のフォルダを選択します。</li>
+      <li>すでにGoogleスライドを開いている場合は、ページを<strong>再読み込み（F5）</strong>してください。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>5. よくある質問・トラブルシューティング</h2>
+    <div class="faq-item">
+      <div class="faq-q">Q. 埋め込み枠は出るのに、中身が真っ白・または「接続が拒否されました」と表示される</div>
+      <p>埋め込もうとしているWebサイト側が、セキュリティヘッダー（<span class="mono">X-Frame-Options: DENY</span> や <span class="mono">Content-Security-Policy: frame-ancestors</span>）によって外部サイトからの <span class="mono">iframe</span> 埋め込みを禁止しています。Google検索トップ、YouTubeの通常URL、X（Twitter）、GitHub本体などはブラウザの仕様上埋め込めません。<strong>GitHub Pages</strong> で公開した自作Webツールや、埋め込み許可設定がされているWebサービスをご利用ください。</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. スライドショーを開始してもウィンドウが全く出てこない</div>
+      <ul>
+        <li>URLが <span class="mono">http://</span> または <span class="mono">https://</span> で始まっているか確認してください（<span class="mono">example.com</span> のようにプロトコルが抜けていると反応しません）。</li>
+        <li>括弧が全角の <span class="mono">｛ ｝</span> になっていないか確認してください（半角の <span class="mono">{ }</span> のみ対応しています）。</li>
+        <li>拡張機能を追加・更新した直後は、必ずGoogleスライドのタブを <strong>F5キーで再読み込み</strong> してください。</li>
+      </ul>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 同じテキストボックスに書いてしまった文章まで消えてしまう</div>
+      <p>仕様上、タグが含まれるテキストボックス（図形）内の文字はすべて透明化されます。残したい文章は必ず<strong>別のテキストボックス</strong>に分けて配置してください。</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 他の人にGoogleスライドのURLを共有したら、相手の画面でも動きますか？</div>
+      <p>いいえ。この拡張機能をインストールしているブラウザ上でのみ動作します。発表者ご自身のPCで画面共有やプロジェクター投影を行ってプレゼンする用途でお使いください（拡張機能を入れていない人がスライドを開いた場合は、単なるテキスト文字として表示されます）。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Google Slides Site Embed Extension — Documentation &amp; Popup Guide
+</footer>
+
+</body>
+</html>
